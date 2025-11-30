@@ -23,24 +23,9 @@
 
     <div id="content">
         <h1>Catálogo de Artigos</h1>
-        <div class="article-option">
-            <a href="https://thehackernews.com/" target="_blank">The Hacker News - Últimas Notícias de Segurança</a>
-        </div>
-        <div class="article-option">
-            <a href="https://www.kaspersky.com.br/blog/" target="_blank">Blog da Kaspersky Brasil</a>
-        </div>
-        <div class="article-option">
-            <a href="https://www.cisecurity.org/" target="_blank">Center for Internet Security</a>
-        </div>
-        <div class="article-option">
-            <a href="https://www.darkreading.com/" target="_blank">Dark Reading - Threat Intelligence</a>
-        </div>
-        <div class="article-option">
-            <a href="https://repositorio.ufu.br/bitstream/123456789/36792/1/FatoresHumanosCibersegurança.pdf" target="_blank">Fatores Humanos em Cybersegurança</a>
-        </div>
-        <div class="article-option">
-            <a href="https://www.google.com/url?sa=t&rct=j&q=&esrc=s&source=web&cd=&cad=rja&uact=8&ved=2ahUKEwjbkvqq77iQAxVer5UCHbxYINsQFnoECA4QAQ&url=https%3A%2F%2Frocketseat.com.br%2Fblog%2Fartigos%2Fpost%2Fo-que-voce-precisa-saber-sobre-cybersecurity&usg=AOvVaw12edjB6WJIxRI82KpHUm78&opi=89978449" target="_blank">Cybersegurity: O que você precisa saber</a>
-        </div>
+
+        <!-- AQUI os artigos do banco serão colocados -->
+        <div id="lista-artigos"></div>
     </div>
 
     <aside id="sidebar-direita">
@@ -59,6 +44,27 @@
             <a href="#"><i class="fas fa-cog"></i> Configurações</a>
         </div>
     </aside>
+
     <script src="script.js"></script>
+    <script src="artigos.js"></script> <!-- ESTE É O NOVO ARQUIVO -->
+    <script>
+    fetch("http://localhost:3000/api/artigos")
+        .then(response => response.json())
+        .then(artigos => {
+            const contentDiv = document.getElementById("content");
+
+            artigos.forEach(a => {
+                const elem = document.createElement("div");
+                elem.className = "article-option";
+
+                elem.innerHTML = `
+                    <a href="${a.pdf_url}" target="_blank">${a.titulo}</a>
+                `;
+
+                contentDiv.appendChild(elem);
+        });
+});
+</script>
+
 </body>
 </html>
